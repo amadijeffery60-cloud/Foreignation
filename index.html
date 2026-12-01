@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOR3IGNATION — Independent Music Creators Collective</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#123D2D;--cream:#F2EBD8;--gold:#C5A746;--navy:#101D35;--char:#202020;--yellow:#D9B94A;--ash:#2E2F31;
+--bg:var(--green);--fg:var(--cream);--mut:rgba(242,235,216,.65);--line:rgba(242,235,216,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,sans-serif;transition:background .4s,color .4s}
+body[data-p=music]{--bg:var(--cream);--fg:var(--green);--mut:rgba(18,61,45,.7);--line:rgba(18,61,45,.25)}
+body[data-p=artists]{--bg:#E9E6DF;--fg:#141414;--mut:rgba(20,20,20,.65);--line:rgba(20,20,20,.3)}
+body[data-p=spotlight]{--bg:var(--yellow);--fg:#161616;--mut:rgba(22,22,22,.7);--line:rgba(22,22,22,.35)}
+body[data-p=about]{--bg:var(--ash);--fg:#EDEAE4;--mut:#A9A8A4;--line:rgba(237,234,228,.22)}
+h1,h2,h3,.sg{font-family:'Space Grotesk',Inter,sans-serif;text-transform:uppercase;margin:0;letter-spacing:-.02em;line-height:.95}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--bg)}
+.logo{font:700 20px 'Space Grotesk';letter-spacing:.02em;text-decoration:none}
+.logo small{display:block;font:500 9px Inter;letter-spacing:.14em;opacity:.7}
+nav.d{display:none;gap:28px}
+nav a{font:500 13px 'Space Grotesk';letter-spacing:.12em;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a[aria-current=page]{border-color:currentColor}
+.burger{background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.burger i{display:block;height:2px;background:currentColor;margin:6px 8px}
+#menu{position:fixed;inset:0;z-index:30;background:var(--green);color:var(--cream);display:none;flex-direction:column;justify-content:center;padding:32px}
+#menu.open{display:flex}#menu a{font:700 clamp(40px,12vw,72px)/1.15 'Space Grotesk';text-decoration:none}
+#menu button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;background:none;border:1px solid var(--cream);color:var(--cream);padding:10px 16px;font:500 12px 'Space Grotesk';letter-spacing:.14em;cursor:pointer}
+@media(min-width:860px){nav.d{display:flex}.burger{display:none}header{padding:20px 48px}}
+main{min-height:70vh}
+.w{padding:0 20px}@media(min-width:860px){.w{padding:0 48px}}
+.eyebrow{font:500 12px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.big{font-weight:700;font-size:clamp(44px,13vw,150px)}
+.ph{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--a,#0b2a1f),var(--b,#1f6a4c));min-height:200px}
+.ph span{position:absolute;left:12px;bottom:10px;font:500 10px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.7;color:#fff}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.14),transparent 45%)}
+.hero .ph{aspect-ratio:4/5;max-height:70vh;width:100%;--a:#04130d;--b:#1c6a4a;margin:24px 0}
+.hero .ph::before{content:"";position:absolute;left:46%;bottom:0;width:7%;height:38%;background:#000;border-radius:40px 40px 0 0;z-index:1}
+@media(min-width:860px){.hero .ph{aspect-ratio:16/8}}
+.cta{display:inline-flex;gap:12px;align-items:center;font:700 14px 'Space Grotesk';letter-spacing:.14em;text-decoration:none;border-bottom:2px solid currentColor;padding:6px 0;background:none;border-top:0;border-inline:0;color:inherit;cursor:pointer}
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:860px){.grid2{gap:28px}.grid4{grid-template-columns:repeat(4,1fr)!important}}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{text-decoration:none;display:block;cursor:pointer;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0}
+.card .ph{aspect-ratio:3/4}.card h3{font-size:22px;margin:14px 0 4px}.card p{margin:0;color:var(--mut);font-size:14px}
+.card:hover .ph{transform:scale(.985)}.ph{transition:transform .4s}
+.scroll{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:0 0 78%;scroll-snap-align:start;padding:0 16px;border-left:1px solid var(--line)}
+.scroll>*:first-child{border-left:0;padding-left:0}
+@media(min-width:860px){.scroll>*{flex-basis:30%}}
+.arrows{display:flex;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-size:18px}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.chips span{border:1px solid currentColor;border-radius:99px;padding:6px 14px;font:500 11px 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase}
+.split{display:grid;gap:24px}@media(min-width:860px){.split{grid-template-columns:1fr 2fr}}
+.note{font-size:12px;color:var(--mut);border:1px dashed var(--line);padding:10px 14px;border-radius:10px;display:inline-block;margin:12px 0}
+.links a{display:inline-block;margin:0 14px 8px 0;font-weight:500}
+.back{margin:20px 0}
+footer{padding:40px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}@media(min-width:860px){footer{padding:40px 48px}}
+.rv{animation:rv .7s both}@keyframes rv{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style></head><body data-p="home">
+<header><a class="logo" href="#home">FOR3IGNATION<small>INDEPENDENT MUSIC CREATORS COLLECTIVE</small></a>
+<nav class="d" id="nav" aria-label="Main"></nav>
+<button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></header>
+<div id="menu" role="dialog" aria-label="Menu"><button id="x">CLOSE</button><div id="mnav"></div></div>
+<main id="app"></main>
+<footer>© FOR3IGNATION — Independent Music Creators Collective. Images and sample entries are labelled placeholders.</footer>
+<script>
+const PAGES=[["home","HOME"],["music","MUSIC"],["artists","ARTISTS"],["spotlight","SPOTLIGHT"],["about","ABOUT US"]];
+/* ===== EDITABLE DATA — replace placeholders with real content ===== */
+const RELEASES=[{id:"r1",title:"Release Title (Placeholder)",artist:"Artist Name",type:"Single",date:"Date TBC",desc:"Placeholder — add real release details.",links:{}}];
+const ARTISTS={associated:[{id:"a1",name:"Artist Name (Placeholder)",tag:"Associated",photo:"",bio:"",intro:"Placeholder profile. Add real artist details in the ARTISTS data array.",releases:[],projects:[],email:"",social:{},streaming:{}}],radar:[]};
+const ARTICLES=[
+{id:"s1",cat:"ARTIST NEWS",title:"Placeholder Headline One",cap:"Placeholder caption.",date:"Date TBC",body:"Placeholder article. Replace with real content."},
+{id:"s2",cat:"FOR3IGNATION MAGAZINE",title:"Placeholder Headline Two",cap:"Placeholder caption.",date:"Date TBC",body:"Placeholder article. Replace with real content."},
+{id:"s3",cat:"BEHIND THE SCENES",title:"Placeholder Headline Three",cap:"Placeholder caption.",date:"Date TBC",body:"Placeholder article. Replace with real content."},
+{id:"s4",cat:"NEW RELEASES",title:"Placeholder Headline Four",cap:"Placeholder caption.",date:"Date TBC",body:"Placeholder article. Replace with real content."},
+{id:"s5",cat:"FEATURES & STORIES",title:"Placeholder Headline Five",cap:"Placeholder caption.",date:"Date TBC",body:"Placeholder article. Replace with real content."}];
+const NEWS=[{...ARTICLES[0],id:"n1",title:"Placeholder News Entry"},{...ARTICLES[3],id:"n2",title:"Placeholder News Entry Two"},{...ARTICLES[4],id:"n3",title:"Placeholder News Entry Three"}];
+const TEAM=[{name:"Team Member Name",role:"Role TBC",intro:"Placeholder introduction.",photo:""},{name:"Team Member Name",role:"Role TBC",intro:"Placeholder introduction.",photo:""}];
+/* ================================================================== */
+const C=[["#04130d","#1f6a4c"],["#3a1d12","#c5a746"],["#101d35","#3b5ea8"],["#1a2b24","#8a9a8f"],["#2b1030","#d35d8a"]];
+const ph=(i,l="Placeholder image")=>`<div class="ph" role="img" aria-label="${l}" style="--a:${C[i%5][0]};--b:${C[i%5][1]}"><span>${l}</span></div>`;
+const $=s=>document.querySelector(s);
+const nav=cur=>PAGES.map(([h,l])=>`<a href="#${h}" ${h==cur?'aria-current="page"':''}>${l}</a>`).join("");
+const scroller=(id,items)=>`<div class="row"><span class="eyebrow">Browse</span><div class="arrows"><button aria-label="Previous" onclick="sc('${id}',-1)">←</button><button aria-label="Next" onclick="sc('${id}',1)">→</button></div></div><div class="scroll" id="${id}">${items}</div>`;
+window.sc=(id,d)=>{const e=document.getElementById(id);e.scrollBy({left:d*e.clientWidth*.7,behavior:"smooth"})};
+let view=null;
+window.openV=v=>{view=v;render();scrollTo(0,0)};
+const links=o=>Object.entries(o||{}).filter(([,u])=>u).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${k} ↗</a>`).join("");
+const pages={
+home:()=>`<section class="hero w rv"><p class="eyebrow">Independent Music Creators Collective</p>${ph(0,"Placeholder — cinematic hero photograph")}
+<h1 class="big">Independence.<br><span style="font-weight:400;opacity:.8">Without</span> Compromise.</h1>
+<p class="eyebrow" style="margin:20px 0 24px">Music. Creators. Culture. Infrastructure.</p><a class="cta" href="#music">EXPLORE THE COLLECTIVE →</a></section>
+<section style="background:var(--cream);color:var(--green);margin-top:64px;padding:56px 0" class="w"><p class="eyebrow" style="color:var(--green)">01 / EXPLORE</p><br>
+<div class="grid4">${[["music","MUSIC","Releases & publishing."],["artists","ARTISTS","Creators & identities."],["spotlight","SPOTLIGHT","Stories & culture."],["about","ABOUT US","Our philosophy."]].map(([h,t,d],i)=>`<a class="card" href="#${h}">${ph(i+1,"Placeholder — "+t.toLowerCase())}<h3>${t}</h3><p style="color:rgba(18,61,45,.7)">${d}</p></a>`).join("")}</div></section>
+<section class="w" style="padding:80px 20px"><h2 style="font-size:clamp(30px,7vw,84px);font-weight:700">Empowering independent creators.<br>Protecting creative freedom.<br>Building without compromise.</h2><br><a class="cta" href="#artists">EXPLORE THE COLLECTIVE →</a></section>`,
+music:()=>`<div class="w rv"><p class="eyebrow">Music</p><h1 class="big" style="margin:12px 0">Music.<br>Beyond the release.</h1><p style="max-width:520px;color:var(--mut)">Music, ownership, distribution and the infrastructure that supports independent creators.</p>
+<section class="sec"><h2 class="sg" style="font-size:32px">A. Releases</h2><br><div class="grid4">${RELEASES.map((r,i)=>`<div class="card">${ph(i+1,"Placeholder artwork")}<h3 style="font-size:18px">${r.title}</h3><p>${r.artist} · ${r.type} · ${r.date}</p><p>${r.desc}</p><div class="links">${links(r.links)||'<span class="note">No listening links yet</span>'}</div></div>`).join("")||'<p>No releases yet.</p>'}</div>
+<p class="note">Add Spotify, Apple Music, YouTube and Audiomack URLs in the RELEASES array.</p></section>
+${[["B. Distribution","Distribution.","Supporting independent music creators in getting their music onto digital streaming platforms and making their work accessible to audiences."],["C. Publishing","Publishing.","Supporting the administration and management of music rights, publishing opportunities and royalty collection."],["D. A&R","Artist & Repertoire.","Identifying creative talent, supporting artistic development and helping creators shape their musical direction."]].map(([k,h,t])=>`<section class="sec split"><div><p class="eyebrow">${k}</p><h2 style="font-size:clamp(32px,6vw,64px)">${h}</h2></div><p style="font-size:20px;max-width:560px">${t}</p></section>`).join("")}</div>`,
+artists:()=>{if(view&&view.t=="artist"){const a=[...ARTISTS.associated,...ARTISTS.radar].find(x=>x.id==view.id);
+return`<div class="w rv"><button class="cta back" onclick="openV(null)">← BACK TO ARTISTS</button><div class="split"><div>${a.photo?`<img src="${a.photo}" alt="${a.name}" style="width:100%;border-radius:22px">`:ph(1,"Placeholder — artist photograph")}</div><div><h1 class="big" style="font-size:clamp(40px,9vw,110px)">${a.name}</h1>
+${a.intro?`<p style="font-size:20px">${a.intro}</p>`:""}${a.bio?`<p>${a.bio}</p>`:""}
+${a.releases.length?`<h3>Releases</h3><p>${a.releases.join(", ")}</p>`:""}${a.projects.length?`<h3>Projects</h3><p>${a.projects.join(", ")}</p>`:""}
+<div class="links">${links(a.streaming)}${links(a.social)}${a.email?`<a href="mailto:${a.email}">Email</a>`:""}</div></div></div></div>`}
+const card=(a,i)=>`<button class="card" onclick="openV({t:'artist',id:'${a.id}'})">${ph(i+1,"Placeholder — artist")}<h3>${a.name}</h3><p>View profile →</p></button>`;
+const grp=(t,id,l)=>`<section class="sec"><h2 class="sg" style="font-size:28px;margin-bottom:24px">${t}</h2>${l.length?scroller(id,l.map(card).join("")):'<p class="note">No artists listed yet.</p>'}</section>`;
+return`<div class="w rv"><p class="eyebrow">Artists</p><h1 class="big" style="margin:12px 0;font-size:clamp(40px,10vw,120px)">The people.<br>The sound.<br>The identity.</h1><p style="max-width:520px;color:var(--mut)">Discover the creators shaping the FOR3IGNATION collective and the artists whose work we are watching.</p>
+${grp("Artists associated with FOR3IGNATION","ca",ARTISTS.associated)}${grp("Artists on our radar","cr",ARTISTS.radar)}</div>`},
+spotlight:()=>{if(view&&view.t=="art"){const a=[...ARTICLES,...NEWS].find(x=>x.id==view.id);return`<article class="w rv" style="max-width:820px;margin:auto"><button class="cta back" onclick="openV(null)">← BACK TO SPOTLIGHT</button><p class="eyebrow">${a.cat} · ${a.date}</p><h1 class="big" style="font-size:clamp(36px,8vw,90px);margin:12px 0 24px">${a.title}</h1>${ph(2,"Placeholder image")}<p style="font-size:19px;margin-top:24px">${a.body}</p></article>`}
+return`<div class="w rv"><p class="eyebrow">Spotlight</p><h1 class="big" style="margin:12px 0">Spotlight.</h1><h2 class="sg" style="font-size:24px">Culture. People. Stories.</h2><p style="max-width:520px">A closer look at the music, creators, culture and stories shaping the independent creative community.</p>
+<div class="chips">${["Artist News","FOR3IGNATION Magazine","Behind the Scenes","New Releases","Features & Stories"].map(c=>`<span>${c}</span>`).join("")}</div>
+${scroller("sp",ARTICLES.map((a,i)=>`<button class="card" onclick="openV({t:'art',id:'${a.id}'})">${ph(i,"Placeholder")}<p class="eyebrow" style="margin-top:12px;color:inherit">${a.cat}</p><h3 style="font-size:26px">${a.title}</h3><p>${a.cap}</p></button>`).join(""))}
+<section class="sec"><h2 class="sg" style="font-size:28px;margin-bottom:24px">Latest News</h2><div class="grid4">${NEWS.map((a,i)=>`<button class="card" onclick="openV({t:'art',id:'${a.id}'})">${ph(i+2,"Placeholder")}<p class="eyebrow" style="margin-top:12px;color:inherit">${a.cat} · ${a.date}</p><h3 style="font-size:18px">${a.title}</h3><p>${a.cap}</p><p><b>Read more →</b></p></button>`).join("")}</div></section></div>`},
+about:()=>`<div class="w rv"><p class="eyebrow">About Us</p><h1 class="big" style="margin:12px 0;font-size:clamp(40px,10vw,120px)">Independent Music Creators Collective.</h1>
+<section class="sec split"><h2 style="font-size:36px">Our Mission.</h2><p style="font-size:22px">FOR3IGNATION exists to empower independent creators, protect creative freedom and build sustainable opportunities and infrastructure for independent music creators.</p></section>
+<section class="sec"><h2 style="font-size:36px;margin-bottom:24px">Our Philosophy.</h2><p class="sg" style="font-size:clamp(28px,6vw,72px);line-height:1.05;text-transform:uppercase">Creative freedom. Independence. Ownership. Self-determination. Freedom of expression. <span style="color:var(--mut)">Building without compromise.</span></p></section>
+<section class="sec"><h2 style="font-size:36px;margin-bottom:24px">The people behind the collective.</h2><div class="grid4">${TEAM.map((m,i)=>`<div class="card">${m.photo?`<img src="${m.photo}" alt="${m.name}" style="width:100%;border-radius:22px">`:ph(3,"Placeholder — photograph")}<h3 style="font-size:18px">${m.name}</h3><p>${m.role}</p><p>${m.intro}</p></div>`).join("")}</div></section>
+<section class="sec split"><h2 style="font-size:36px">Partnerships.</h2><p style="font-size:20px">We approach strategic partnerships and creative collaborations as relationships built to support independent creators. Partner names will be listed here when confirmed.</p></section>
+<section class="sec"><h2 style="font-size:clamp(36px,8vw,100px)">Let's build something.</h2><br><p><a href="mailto:for3ignation@gmail.com" style="font-size:22px">for3ignation@gmail.com</a></p><a class="cta" href="mailto:for3ignation@gmail.com">GET IN TOUCH →</a></section></div>`
+};
+function render(){let h=(location.hash||"#home").slice(1);if(!pages[h])h="home";
+if(document.body.dataset.p!=h){view=null}document.body.dataset.p=h;
+$("#nav").innerHTML=nav(h);$("#mnav").innerHTML=nav(h).replace(/<a /g,'<a ');
+$("#app").innerHTML=pages[h]();document.title=(h=="home"?"":PAGES.find(p=>p[0]==h)[1]+" — ")+"FOR3IGNATION — Independent Music Creators Collective";
+document.querySelectorAll(".scroll").forEach(e=>{let d=0,x=0;e.onpointerdown=ev=>{if(ev.pointerType=="mouse"){d=1;x=ev.clientX;e.style.scrollSnapType="none"}};
+e.onpointermove=ev=>{if(d){e.scrollLeft-=ev.clientX-x;x=ev.clientX}};const up=()=>{d=0;e.style.scrollSnapType=""};e.onpointerup=up;e.onpointerleave=up})}
+addEventListener("hashchange",()=>{closeM();render();scrollTo(0,0)});
+const closeM=()=>{$("#menu").classList.remove("open");$("#bg").setAttribute("aria-expanded","false")};
+$("#bg").onclick=()=>{$("#menu").classList.add("open");$("#bg").setAttribute("aria-expanded","true")};
+$("#x").onclick=closeM;$("#mnav").onclick=e=>{if(e.target.tagName=="A")closeM()};
+addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
+render();
+</script></body></html>
