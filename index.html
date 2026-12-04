@@ -9,7 +9,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,sans-serif;transition:background .4s,color .4s}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,system-ui,sans-serif;transition:background .4s,color .4s}
 body[data-p=music]{--bg:var(--cream);--fg:var(--green);--mut:rgba(18,61,45,.7);--line:rgba(18,61,45,.25)}
 body[data-p=artists]{--bg:#E9E6DF;--fg:#141414;--mut:rgba(20,20,20,.65);--line:rgba(20,20,20,.3)}
 body[data-p=spotlight]{--bg:var(--yellow);--fg:#161616;--mut:rgba(22,22,22,.7);--line:rgba(22,22,22,.35)}
@@ -18,27 +18,27 @@ h1,h2,h3,.sg{font-family:'Space Grotesk',Inter,sans-serif;text-transform:upperca
 a{color:inherit}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--bg)}
 .logo{font:700 20px 'Space Grotesk';letter-spacing:.02em;text-decoration:none}
-.logo small{display:block;font:500 9px Inter;letter-spacing:.14em;opacity:.7}
+.logo small{display:block;font:500 7.5px Inter;letter-spacing:.08em;opacity:.7;margin-top:2px}
 nav.d{display:none;gap:28px}
 nav a{font:500 13px 'Space Grotesk';letter-spacing:.12em;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 nav a[aria-current=page]{border-color:currentColor}
 .burger{background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
 .burger i{display:block;height:2px;background:currentColor;margin:6px 8px}
-#menu{position:fixed;inset:0;z-index:30;background:var(--green);color:var(--cream);display:none;flex-direction:column;justify-content:center;padding:32px}
-#menu.open{display:flex}#menu a{font:700 clamp(40px,12vw,72px)/1.15 'Space Grotesk';text-decoration:none}
+#menu{position:fixed;inset:0;z-index:30;background:var(--green);color:var(--cream);display:none;flex-direction:column;justify-content:center;padding:96px 28px 32px;overflow-y:auto;overscroll-behavior:contain}
+#menu.open{display:flex}#menu a{display:block;padding:8px 0;font:700 clamp(36px,11vw,72px)/1.1 'Space Grotesk';text-decoration:none}#menu a[aria-current=page]{color:var(--gold)}#menu .mj{position:static;margin-top:28px;align-self:flex-start;font-size:13px;padding:14px 18px;background:var(--gold);color:#111;border:0}.join{display:none;background:var(--gold);color:#111;border:0;padding:10px 14px;font:700 11px 'Space Grotesk';letter-spacing:.1em;cursor:pointer}@media(min-width:1100px){.join{display:block}}dialog{max-width:420px;border:0;border-radius:18px;background:var(--cream);color:var(--green);padding:28px}dialog button{margin-top:12px;padding:12px 18px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}img{max-width:100%}
 #menu button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;background:none;border:1px solid var(--cream);color:var(--cream);padding:10px 16px;font:500 12px 'Space Grotesk';letter-spacing:.14em;cursor:pointer}
 @media(min-width:860px){nav.d{display:flex}.burger{display:none}header{padding:20px 48px}}
 main{min-height:70vh}
 .w{padding:0 20px}@media(min-width:860px){.w{padding:0 48px}}
 .eyebrow{font:500 12px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.big{font-weight:700;font-size:clamp(44px,13vw,150px)}
+.big{font-weight:700;font-size:clamp(34px,10.5vw,150px);overflow-wrap:anywhere}
 .ph{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--a,#0b2a1f),var(--b,#1f6a4c));min-height:200px}
 .ph span{position:absolute;left:12px;bottom:10px;font:500 10px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.7;color:#fff}
 .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.14),transparent 45%)}
 .hero .ph{aspect-ratio:4/5;max-height:70vh;width:100%;--a:#04130d;--b:#1c6a4a;margin:24px 0}
 .hero .ph::before{content:"";position:absolute;left:46%;bottom:0;width:7%;height:38%;background:#000;border-radius:40px 40px 0 0;z-index:1}
 @media(min-width:860px){.hero .ph{aspect-ratio:16/8}}
-.cta{display:inline-flex;gap:12px;align-items:center;font:700 14px 'Space Grotesk';letter-spacing:.14em;text-decoration:none;border-bottom:2px solid currentColor;padding:6px 0;background:none;border-top:0;border-inline:0;color:inherit;cursor:pointer}
+.cta{min-height:44px;display:inline-flex;gap:12px;align-items:center;font:700 14px 'Space Grotesk';letter-spacing:.14em;text-decoration:none;border-bottom:2px solid currentColor;padding:6px 0;background:none;border-top:0;border-inline:0;color:inherit;cursor:pointer}
 .sec{padding:56px 0;border-top:1px solid var(--line)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(min-width:860px){.grid2{gap:28px}.grid4{grid-template-columns:repeat(4,1fr)!important}}
@@ -64,10 +64,11 @@ footer{padding:40px 20px;border-top:1px solid var(--line);font-size:13px;color:v
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style></head><body data-p="home">
 <header><a class="logo" href="#home">FOR3IGNATION<small>INDEPENDENT MUSIC CREATORS COLLECTIVE</small></a>
-<nav class="d" id="nav" aria-label="Main"></nav>
+<nav class="d" id="nav" aria-label="Main"></nav><button class="join" data-join>SIGN UP: JOIN THE COLLECTIVE</button>
 <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></header>
-<div id="menu" role="dialog" aria-label="Menu"><button id="x">CLOSE</button><div id="mnav"></div></div>
+<div id="menu" role="dialog" aria-label="Menu"><button id="x">CLOSE</button><div id="mnav"></div><button class="mj" data-join>SIGN UP: JOIN THE COLLECTIVE</button></div>
 <main id="app"></main>
+<dialog id="jd" aria-label="Join the collective"><p><b>JOIN THE COLLECTIVE</b></p><p>Artist registration and the artist dashboard open once the FOR3IGNATION platform backend (accounts, database and file storage) is connected.</p><button onclick="this.closest('dialog').close()">CLOSE</button></dialog>
 <footer>© FOR3IGNATION — Independent Music Creators Collective. Images and sample entries are labelled placeholders.</footer>
 <script>
 const PAGES=[["home","HOME"],["music","MUSIC"],["artists","ARTISTS"],["spotlight","SPOTLIGHT"],["about","ABOUT US"]];
@@ -98,7 +99,7 @@ home:()=>`<section class="hero w rv"><p class="eyebrow">Independent Music Creato
 <p class="eyebrow" style="margin:20px 0 24px">Music. Creators. Culture. Infrastructure.</p><a class="cta" href="#music">EXPLORE THE COLLECTIVE →</a></section>
 <section style="background:var(--cream);color:var(--green);margin-top:64px;padding:56px 0" class="w"><p class="eyebrow" style="color:var(--green)">01 / EXPLORE</p><br>
 <div class="grid4">${[["music","MUSIC","Releases & publishing."],["artists","ARTISTS","Creators & identities."],["spotlight","SPOTLIGHT","Stories & culture."],["about","ABOUT US","Our philosophy."]].map(([h,t,d],i)=>`<a class="card" href="#${h}">${ph(i+1,"Placeholder — "+t.toLowerCase())}<h3>${t}</h3><p style="color:rgba(18,61,45,.7)">${d}</p></a>`).join("")}</div></section>
-<section class="w" style="padding:80px 20px"><h2 style="font-size:clamp(30px,7vw,84px);font-weight:700">Empowering independent creators.<br>Protecting creative freedom.<br>Building without compromise.</h2><br><a class="cta" href="#artists">EXPLORE THE COLLECTIVE →</a></section>`,
+<section class="w" style="padding:80px 20px"><h2 style="font-size:clamp(30px,7vw,84px);font-weight:700">Empowering independent creators.<br>Protecting creative freedom.<br>Building without compromise.</h2><br><a class="cta" href="#artists">EXPLORE THE COLLECTIVE →</a><br><br><button class="cta" data-join>SIGN UP: JOIN THE COLLECTIVE</button></section>`,
 music:()=>`<div class="w rv"><p class="eyebrow">Music</p><h1 class="big" style="margin:12px 0">Music.<br>Beyond the release.</h1><p style="max-width:520px;color:var(--mut)">Music, ownership, distribution and the infrastructure that supports independent creators.</p>
 <section class="sec"><h2 class="sg" style="font-size:32px">A. Releases</h2><br><div class="grid4">${RELEASES.map((r,i)=>`<div class="card">${ph(i+1,"Placeholder artwork")}<h3 style="font-size:18px">${r.title}</h3><p>${r.artist} · ${r.type} · ${r.date}</p><p>${r.desc}</p><div class="links">${links(r.links)||'<span class="note">No listening links yet</span>'}</div></div>`).join("")||'<p>No releases yet.</p>'}</div>
 <p class="note">Add Spotify, Apple Music, YouTube and Audiomack URLs in the RELEASES array.</p></section>
@@ -131,9 +132,9 @@ $("#app").innerHTML=pages[h]();document.title=(h=="home"?"":PAGES.find(p=>p[0]==
 document.querySelectorAll(".scroll").forEach(e=>{let d=0,x=0;e.onpointerdown=ev=>{if(ev.pointerType=="mouse"){d=1;x=ev.clientX;e.style.scrollSnapType="none"}};
 e.onpointermove=ev=>{if(d){e.scrollLeft-=ev.clientX-x;x=ev.clientX}};const up=()=>{d=0;e.style.scrollSnapType=""};e.onpointerup=up;e.onpointerleave=up})}
 addEventListener("hashchange",()=>{closeM();render();scrollTo(0,0)});
-const closeM=()=>{$("#menu").classList.remove("open");$("#bg").setAttribute("aria-expanded","false")};
-$("#bg").onclick=()=>{$("#menu").classList.add("open");$("#bg").setAttribute("aria-expanded","true")};
+const closeM=()=>{$("#menu").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");document.body.style.overflow=""};
+$("#bg").onclick=()=>{$("#menu").classList.add("open");$("#bg").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";$("#x").focus()};
 $("#x").onclick=closeM;$("#mnav").onclick=e=>{if(e.target.tagName=="A")closeM()};
-addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});addEventListener("resize",()=>{if(innerWidth>=860)closeM()});document.addEventListener("click",e=>{if(e.target.closest("[data-join]")){closeM();$("#jd").showModal()}});
 render();
 </script></body></html>
