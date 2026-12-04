@@ -67,9 +67,10 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <nav class="d" id="nav" aria-label="Main"></nav><button class="join" data-join>SIGN UP: JOIN THE COLLECTIVE</button>
 <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></header>
 <div id="menu" role="dialog" aria-label="Menu"><button id="x">CLOSE</button><div id="mnav"></div><button class="mj" data-join>SIGN UP: JOIN THE COLLECTIVE</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <main id="app"></main>
 <dialog id="jd" aria-label="Join the collective"><p><b>JOIN THE COLLECTIVE</b></p><p>Artist registration and the artist dashboard open once the FOR3IGNATION platform backend (accounts, database and file storage) is connected.</p><button onclick="this.closest('dialog').close()">CLOSE</button></dialog>
-<footer>© FOR3IGNATION — Independent Music Creators Collective. Images and sample entries are labelled placeholders.</footer>
+<footer>© FOR3IGNATION — Independent Music Creators Collective. Images and sample entries are labelled placeholders. · <a href="#login">Artist login</a></footer>
 <script>
 const PAGES=[["home","HOME"],["music","MUSIC"],["artists","ARTISTS"],["spotlight","SPOTLIGHT"],["about","ABOUT US"]];
 /* ===== EDITABLE DATA — replace placeholders with real content ===== */
@@ -128,13 +129,55 @@ about:()=>`<div class="w rv"><p class="eyebrow">About Us</p><h1 class="big" styl
 function render(){let h=(location.hash||"#home").slice(1);if(!pages[h])h="home";
 if(document.body.dataset.p!=h){view=null}document.body.dataset.p=h;
 $("#nav").innerHTML=nav(h);$("#mnav").innerHTML=nav(h).replace(/<a /g,'<a ');
-$("#app").innerHTML=pages[h]();document.title=(h=="home"?"":PAGES.find(p=>p[0]==h)[1]+" — ")+"FOR3IGNATION — Independent Music Creators Collective";
+$("#app").innerHTML=pages[h]();if(window.hooks&&hooks[h])hooks[h]();document.title=(h=="home"?"":PAGES.find(p=>p[0]==h)[1]+" — ")+"FOR3IGNATION — Independent Music Creators Collective";
 document.querySelectorAll(".scroll").forEach(e=>{let d=0,x=0;e.onpointerdown=ev=>{if(ev.pointerType=="mouse"){d=1;x=ev.clientX;e.style.scrollSnapType="none"}};
 e.onpointermove=ev=>{if(d){e.scrollLeft-=ev.clientX-x;x=ev.clientX}};const up=()=>{d=0;e.style.scrollSnapType=""};e.onpointerup=up;e.onpointerleave=up})}
 addEventListener("hashchange",()=>{closeM();render();scrollTo(0,0)});
 const closeM=()=>{$("#menu").classList.remove("open");$("#bg").setAttribute("aria-expanded","false");document.body.style.overflow=""};
 $("#bg").onclick=()=>{$("#menu").classList.add("open");$("#bg").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";$("#x").focus()};
 $("#x").onclick=closeM;$("#mnav").onclick=e=>{if(e.target.tagName=="A")closeM()};
-addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});addEventListener("resize",()=>{if(innerWidth>=860)closeM()});document.addEventListener("click",e=>{if(e.target.closest("[data-join]")){closeM();$("#jd").showModal()}});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});addEventListener("resize",()=>{if(innerWidth>=860)closeM()});document.addEventListener("click",e=>{if(e.target.closest("[data-join]")){closeM();location.hash="#join"}});
+/* ===== ARTIST AUTH (Supabase). Paste your Project URL + anon (public) key. Never paste the service_role key. ===== */
+const SB_URL="",SB_KEY="";
+const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
+window.hooks={};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(id,t,ok)=>{const e=$("#"+id);if(e){e.textContent=t;e.style.color=ok?"var(--gold)":"#ffb4a8"}};
+const fld=(n,l,t="text",x="",v="")=>`<label style="display:block;margin:0 0 14px"><span class="eyebrow">${l}</span><input name="${n}" type="${t}" value="${esc(v)}" ${x} required style="display:block;width:100%;min-height:48px;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;font:inherit"></label>`;
+const shell=(t,b)=>`<div class="w rv" style="max-width:560px;margin:0 auto;padding-top:24px"><p class="eyebrow">FOR3IGNATION · Independent Music Creators Collective</p><h1 class="big" style="font-size:clamp(30px,8vw,60px);margin:12px 0 24px">${t}</h1>${sb?"":'<p class="note">Backend not connected: set SB_URL and SB_KEY in index.html (see supabase/schema.sql).</p>'}${b}</div>`;
+const val=f=>Object.fromEntries(new FormData(f));
+const me=async()=>{if(!sb)return null;const{data:{user}}=await sb.auth.getUser();return user};
+pages.join=()=>shell("Join the collective",`<form id="jf">${fld("legal_name","Full legal name","text",'autocomplete="name"')}${fld("artist_name","Professional artist name")}${fld("email","Email address","email",'autocomplete="email"')}${fld("phone","Phone number","tel",'autocomplete="tel"')}${fld("country","Country of residence","text",'autocomplete="country-name"')}${fld("password","Password (min. 8 characters)","password",'minlength="8" autocomplete="new-password"')}${fld("confirm","Confirm password","password",'autocomplete="new-password"')}<button class="cta" type="submit">CREATE ACCOUNT →</button><p id="jm" role="status"></p></form><p>Already a member? <a href="#login">Log in</a></p>`);
+hooks.join=()=>{const f=$("#jf");f.onsubmit=async e=>{e.preventDefault();const v=val(f);
+if(v.password!==v.confirm)return msg("jm","Passwords do not match.");if(!sb)return msg("jm","Backend not connected yet.");
+msg("jm","Creating account…",1);const{data,error}=await sb.auth.signUp({email:v.email,password:v.password,options:{data:{legal_name:v.legal_name,artist_name:v.artist_name,phone:v.phone,country:v.country}}});
+if(error)return msg("jm",error.message);if(data.session)location.hash="#agreement";else msg("jm","Account created. Confirm your email, then log in.",1)}};
+pages.login=()=>shell("Artist login",`<form id="lf">${fld("email","Email address","email",'autocomplete="email"')}${fld("password","Password","password",'autocomplete="current-password"')}<button class="cta" type="submit">LOG IN →</button><p id="lm" role="status"></p></form><p>New here? <a href="#join">Join the collective</a></p>`);
+hooks.login=()=>{const f=$("#lf");f.onsubmit=async e=>{e.preventDefault();const v=val(f);if(!sb)return msg("lm","Backend not connected yet.");
+msg("lm","Signing in…",1);const{error}=await sb.auth.signInWithPassword(v);if(error)return msg("lm",error.message);location.hash="#account"}};
+pages.agreement=()=>shell("FOR3IGNATION IMC(S) Membership Contract",`<div id="ag">Loading…</div>`);
+hooks.agreement=async()=>{const box=$("#ag");const u=await me();if(!sb){box.textContent="";return}if(!u){location.hash="#login";return}
+const{data:p}=await sb.from("profiles").select("legal_name,artist_name").eq("id",u.id).single();
+const{data:c}=await sb.from("contract_versions").select("*").eq("active",true).maybeSingle();
+if(!c){box.innerHTML='<p class="note">The agreement text has not been supplied yet. An administrator must add it before artists can sign.</p>';return}
+let{data:m}=await sb.from("membership_agreements").select("*").eq("artist_id",u.id).eq("version",c.version).maybeSingle();
+if(!m){await sb.from("membership_agreements").insert({artist_id:u.id,version:c.version});m={status:"pending"}}
+if(m.status=="signed"){box.innerHTML=`<p>Agreement signed on ${esc(new Date(m.accepted_at).toLocaleString())}.</p><a class="cta" href="#account">GO TO ACCOUNT →</a>`;return}
+box.innerHTML=`<p class="eyebrow">Version <span id="cv"></span></p><div id="cb" style="max-height:280px;overflow:auto;white-space:pre-wrap;padding:16px;border:1px solid var(--line);border-radius:12px;margin:12px 0 20px"></div>
+<form id="sf">${fld("legal","Full legal name","text","",p?.legal_name)}${fld("artist","Professional artist name","text","",p?.artist_name)}${fld("sig","Electronic signature (type your full legal name)")}
+<label style="display:flex;gap:10px;margin:0 0 20px;align-items:flex-start"><input type="checkbox" name="ok" required style="width:22px;height:22px;flex:none"> I have read and accept this membership agreement.</label>
+<button class="cta" type="submit">SIGN AGREEMENT →</button><p id="sm" role="status"></p></form>`;
+$("#cv").textContent=c.version;$("#cb").textContent=c.body;
+$("#sf").onsubmit=async e=>{e.preventDefault();const v=val(e.target);if(v.sig.trim().toLowerCase()!==v.legal.trim().toLowerCase())return msg("sm","Signature must match your full legal name.");
+msg("sm","Saving…",1);const{error}=await sb.from("membership_agreements").update({status:"signed",typed_name:v.sig.trim()}).eq("artist_id",u.id).eq("version",c.version);
+if(error)return msg("sm",error.message);location.hash="#account"}};
+pages.account=()=>shell("Your account",`<div id="ac">Loading…</div>`);
+hooks.account=async()=>{const box=$("#ac");const u=await me();if(!sb){box.textContent="";return}if(!u){location.hash="#login";return}
+const{data:p}=await sb.from("profiles").select("artist_name").eq("id",u.id).single();
+const{data:m}=await sb.from("membership_agreements").select("status").eq("artist_id",u.id).eq("status","signed").limit(1);
+const signed=!!(m&&m.length);
+box.innerHTML=`<h2 style="font-size:28px;margin-bottom:16px">WELCOME BACK, ${esc((p?.artist_name||"").toUpperCase())}.</h2>`+(signed?`<p>Membership agreement: <b>signed</b>.</p><p class="note">Distribution, Publishing and A&amp;R forms are the next build phase.</p>`:`<p class="note">Complete your FOR3IGNATION membership agreement to unlock Distribution and Publishing services.</p><a class="cta" href="#agreement">COMPLETE MEMBERSHIP AGREEMENT →</a>`)+`<p><button class="cta" id="lo">LOG OUT</button></p>`;
+$("#lo").onclick=async()=>{await sb.auth.signOut();location.hash="#home"}};
+
 render();
 </script></body></html>
