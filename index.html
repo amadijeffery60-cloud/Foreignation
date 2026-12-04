@@ -138,7 +138,7 @@ $("#bg").onclick=()=>{$("#menu").classList.add("open");$("#bg").setAttribute("ar
 $("#x").onclick=closeM;$("#mnav").onclick=e=>{if(e.target.tagName=="A")closeM()};
 addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});addEventListener("resize",()=>{if(innerWidth>=860)closeM()});document.addEventListener("click",e=>{if(e.target.closest("[data-join]")){closeM();location.hash="#join"}});
 /* ===== ARTIST AUTH (Supabase). Paste your Project URL + anon (public) key. Never paste the service_role key. ===== */
-const SB_URL="",SB_KEY="";
+const SB_URL="https://ovpgwmxghexignxugpwl.supabase.co",SB_KEY="sb_publishable_J5A30EjYZi_T-JJyfzEMhQ_maktxZgg";
 const sb=SB_URL&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null;
 window.hooks={};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
